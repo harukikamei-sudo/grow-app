@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow — 習慣で木を育てる</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <h1 class="logo">Grow<span class="logo-dot">.</span></h1>
+      <div class="streak-badge" id="streakBadge">
+        <span class="streak-flame">&#x1F525;</span>
+        <span id="streakCount">0</span>日連続
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="layout">
+      <!-- Left: Habits -->
+      <aside class="panel-habits">
+        <div class="section-header">
+          <h2>今日の習慣</h2>
+          <span class="date" id="todayDate"></span>
+        </div>
+        <ul id="habitList"></ul>
+        <button id="addHabitBtn" class="add-habit-btn">+ 習慣を追加</button>
+      </aside>
+
+      <!-- Center: Tree -->
+      <section class="panel-tree">
+        <div id="viewer-container">
+          <img id="tree-frame" src="renders/frames/frame_0001.png" alt="Tree">
+          <div id="stage-label"></div>
+          <div id="particles" class="particle-container"></div>
+        </div>
+        <div id="progress-section">
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="progress-labels">
+            <span>0%</span>
+            <span>50%</span>
+            <span>100%</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- History -->
+    <section id="history-section">
+      <h2>成長ログ</h2>
+      <div id="historyGrid" class="history-grid"></div>
+    </section>
+
+    <!-- Add Habit Modal -->
+    <div id="addHabitModal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h3>新しい習慣</h3>
+        <input type="text" id="newHabitInput" placeholder="例: 30分運動する" maxlength="40">
+        <div class="modal-actions">
+          <button id="cancelHabitBtn" class="btn-secondary">キャンセル</button>
+          <button id="confirmHabitBtn" class="btn-primary">追加</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
